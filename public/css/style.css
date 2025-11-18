@@ -1,0 +1,26 @@
+:root{ --bg:#0f1724; --panel:#111827; --text:#e6eef8; --muted:#9aa8bd; --accent:#7c3aed; }
+body.theme-dark{ background:var(--bg); color:var(--text); font-family:Inter,Arial; }
+body.theme-light{ --bg:#f6f9fc; --panel:#fff; --text:#0b1220; --muted:#4b5563; --accent:#2563eb; background:var(--bg); color:var(--text); }
+body.theme-min{ --bg:#fff; --panel:#fff; --text:#111827; --muted:#6b7280; --accent:#0ea5a4; background:var(--bg); color:var(--text); font-family:Helvetica,Arial; }
+
+.center{ max-width:900px;margin:20px auto;padding:10px;}
+.panel{ background:var(--panel); padding:12px; border-radius:8px; margin:8px; box-shadow:0 6px 14px rgba(0,0,0,0.4);}
+.muted{ color:var(--muted);}
+
+.topbar{ display:flex; justify-content:space-between; align-items:center; padding:10px; max-width:1100px; margin:10px auto;}
+.layout{ display:flex; gap:12px; max-width:1100px; margin:0 auto;}
+.leftCol{ width:45%;}
+.rightCol{ width:55%;}
+.playersGrid{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+.playerCard{ width:120px; background:rgba(255,255,255,0.03); padding:8px; border-radius:8px; text-align:center; position:relative; cursor:pointer;}
+.avatar{ width:48px;height:48px;border-radius:50%;line-height:48px;margin:6px auto;background:rgba(255,255,255,0.06); font-weight:700;}
+.voteBadge{ position:absolute; top:6px; right:8px; background:var(--accent); color:white; padding:4px 8px; border-radius:12px; font-size:12px;}
+.status{ font-size:12px; color:var(--muted);}
+
+.chat{ display:flex; flex-direction:column; height:520px;}
+.chatWindow{ flex:1; overflow:auto; background:rgba(0,0,0,0.06); padding:8px; border-radius:6px;}
+.chatInput{ display:flex; gap:6px; margin-top:8px;}
+.chatMsg{ margin:6px 0;}
+.chatSystem{ margin:6px 0; color:var(--muted); font-style:italic;}
+.chatTabs{ display:flex; gap:6px; margin-bottom:8px;}
+.small{ font-size:12px;}

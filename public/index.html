@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Werewolf Lobby</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="theme-dark">
+  <div class="center panel">
+    <h1>Werewolf — Create / Join Room</h1>
+    <div>
+      <label>Room ID <input id="roomId" placeholder="room1"></label>
+      <label>Your name <input id="name" placeholder="Your name"></label>
+      <label>Max players <input id="maxPlayers" type="number" min="3" value="8"></label>
+      <label>Password (optional) <input id="password"></label>
+      <label>Night seconds <input id="nightDuration" type="number" value="60"></label>
+      <label>Day seconds <input id="dayDuration" type="number" value="120"></label>
+      <label>Vote seconds <input id="voteDuration" type="number" value="40"></label>
+    </div>
+
+    <h3>Available Roles (set counts, 0 = not used)</h3>
+    <div id="rolesArea"></div>
+
+    <div style="margin-top:12px">
+      <button id="createBtn">Create Room (you become host)</button>
+      <button id="joinBtn">Join Room</button>
+    </div>
+    <div id="msg" class="muted"></div>
+  </div>
+
+<script>
+async function loadRoles(){
+  const res = await fetch('/roles'); const roles = await res.json();
+  const area = document.getElementById('rolesArea');
+  area.innerHTML = '';
+  Object.entries(roles).forEach(([id, r])=>{
+    const div = document.createElement('div');
+    div.innerHTML = `<label style="display:block;margin:4px"><b>${r.name}</b> — ${r.description}<br>
+      Count: <input type="number" min="0" value="${r.max && r.max>10?0: (id==='villager'? 99 : (r.max||0))}" data-role="${id}" style="width:70px"></label>`;
+    area.appendChild(div);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', async ()=>{
+  await loadRoles();
+  document.getElementById('createBtn').onclick = ()=>{
+    const room = document.getElementById('roomId').value || 'room1';
+    const name = document.getElementById('name').value || 'Host';
+    const mp = parseInt(document.getElementById('maxPlayers').value)||8;
+    const pw = document.getElementById('password').value || '';
+    const night = parseInt(document.getElementById('nightDuration').value)||60;
+    const day = parseInt(document.getElementById('dayDuration').value)||120;
+    const vote = parseInt(document.getElementById('voteDuration').value)||40;
+    const selected = {};
+    document.querySelectorAll('[data-role]').forEach(inp=> {
+      const id = inp.dataset.role; const v = parseInt(inp.value)||0;
+      if (v>0) selected[id]=v;
+    });
+    // ensure villager filler
+    if (!selected['villager']) selected['villager'] = 99;
+    // encode selected
+    const qs = new URLSearchParams();
+    qs.set('room', room);
+    qs.set('name', name);
+    qs.set('maxPlayers', mp);
+    if (pw) qs.set('password', pw);
+    qs.set('selectedRoles', encodeURIComponent(JSON.stringify(selected)));
+    qs.set('night', night); qs.set('day', day); qs.set('vote', vote);
+    window.location.href = '/game.html?' + qs.toString();
+  };
+
+  document.getElementById('joinBtn').onclick = ()=>{
+    const room = document.getElementById('roomId').value || 'room1';
+    const name = document.getElementById('name').value || 'Player';
+    const pw = document.getElementById('password').value || '';
+    const qs = new URLSearchParams();
+    qs.set('room', room); qs.set('name', name);
+    if (pw) qs.set('password', pw);
+    window.location.href = '/game.html?' + qs.toString();
+  };
+});
+</script>
+</body>
+</html>

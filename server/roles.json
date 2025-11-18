@@ -1,0 +1,223 @@
+{
+  "werewolf": {
+    "name": "Werewolf",
+    "team": "werewolf",
+    "privateChat": true,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "kill",
+    "actionName": "เลือกเหยื่อ",
+    "description": "หมาป่าจะเลือกฆ่าผู้เล่น 1 คนในตอนกลางคืน มีแชทส่วนตัวเฉพาะหมาป่า"
+  },
+  "alphaWolf": {
+    "name": "Alpha Wolf",
+    "team": "werewolf",
+    "privateChat": true,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "kill-strong",
+    "actionName": "โจมตีแรง",
+    "description": "หมาป่าหัวหน้า โจมตีแรงกว่า"
+  },
+  "wolfShaman": {
+    "name": "Wolf Shaman",
+    "team": "werewolf",
+    "privateChat": true,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "curse",
+    "actionName": "สาป",
+    "description": "สามารถสาปผู้เล่นให้เกิดผลพิเศษ"
+  },
+  "wolfSeer": {
+    "name": "Wolf Seer",
+    "team": "werewolf",
+    "privateChat": true,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "reveal-wolf",
+    "actionName": "ตรวจสอบฝ่ายหมาป่า",
+    "description": "ตรวจสอบว่าผู้เล่นเป็นฝ่ายหมาป่าหรือไม่"
+  },
+  "wolfCub": {
+    "name": "Wolf Cub",
+    "team": "werewolf",
+    "privateChat": true,
+    "maxUses": "inf",
+    "phase": "none",
+    "nightAction": null,
+    "actionName": "",
+    "description": "ลูกหมาป่าไม่มีพลังพิเศษ"
+  },
+  "seer": {
+    "name": "Seer",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "reveal",
+    "actionName": "ตรวจสอบผู้เล่น",
+    "description": "ตรวจสอบว่าผู้เล่นเป็นฝ่ายหมาป่าหรือไม่"
+  },
+  "guard": {
+    "name": "Guard",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "protect",
+    "cooldownRule": "no-same-target-consecutive",
+    "actionName": "ปกป้องผู้เล่น",
+    "description": "เลือกปกป้องผู้เล่นหนึ่งคนได้ทุกคืน ห้ามปกป้องคนเดิมซ้ำในคืนถัดไป"
+  },
+  "witch": {
+    "name": "Witch",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": 2,
+    "phase": "night",
+    "nightAction": "potion",
+    "actionName": "ใช้ยา",
+    "description": "มีน้ำยารักษา 1 ขวด และน้ำยาฆ่า 1 ขวด"
+  },
+  "hunter": {
+    "name": "Hunter",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": 1,
+    "phase": "death",
+    "nightAction": "shoot",
+    "actionName": "ยิงเมื่อตาย",
+    "description": "เมื่อถูกฆ่าหรือถูกโหวตตาย สามารถยิงผู้เล่น 1 คนก่อนตาย"
+  },
+  "medium": {
+    "name": "Medium",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "talk-to-dead",
+    "actionName": "คุยกับผู้ตาย",
+    "description": "อ่านคุยกับวิญญาณผู้เล่นที่ตายแล้ว"
+  },
+  "cupid": {
+    "name": "Cupid",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": 1,
+    "phase": "night",
+    "nightAction": "make-lovers",
+    "actionName": "เลือกคู่รัก",
+    "description": "เลือกผู้เล่น 2 คนให้กลายเป็นคู่รัก"
+  },
+  "mayor": {
+    "name": "Mayor",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "day",
+    "nightAction": "double-vote",
+    "actionName": "โหวตสองเท่า",
+    "description": "มีสิทธิ์โหวตเป็น 2 คะแนน"
+  },
+  "doctor": {
+    "name": "Doctor",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "heal",
+    "actionName": "รักษาผู้เล่น",
+    "description": "รักษาผู้เล่นจากการถูกฆ่า"
+  },
+  "bodyguard": {
+    "name": "Bodyguard",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "protect-die",
+    "actionName": "บังโจมตี",
+    "description": "บังการโจมตีแทนเป้าหมาย"
+  },
+  "bomber": {
+    "name": "Bomber",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": 1,
+    "phase": "night",
+    "nightAction": "bomb",
+    "actionName": "วางระเบิด",
+    "description": "เลือกผู้เล่น หากคุณตาย ผู้เล่นคนนั้นจะตายด้วย"
+  },
+  "priest": {
+    "name": "Priest",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "bless",
+    "actionName": "อวยพร",
+    "description": "อวยพรผู้เล่นเพื่อป้องกันผลบางอย่าง"
+  },
+  "sorcerer": {
+    "name": "Sorcerer",
+    "team": "special",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "find-seer",
+    "actionName": "ค้นหา Seer",
+    "description": "ค้นหาว่าใครเป็น Seer"
+  },
+  "villager": {
+    "name": "Villager",
+    "team": "village",
+    "privateChat": false,
+    "maxUses": 0,
+    "phase": "none",
+    "nightAction": null,
+    "actionName": "",
+    "description": "ชาวบ้านธรรมดา ไม่มีพลังพิเศษ"
+  },
+  "fool": {
+    "name": "Fool",
+    "team": "village",
+    "privateChat": false,
+    "maxUses": 0,
+    "phase": "none",
+    "nightAction": null,
+    "actionName": "",
+    "description": "ถ้าถูกโหวตตายจะชนะทันที"
+  },
+  "pacifist": {
+    "name": "Pacifist",
+    "team": "village",
+    "privateChat": false,
+    "maxUses": 0,
+    "phase": "day",
+    "nightAction": null,
+    "actionName": "",
+    "description": "ลดคะแนนโหวตของทุกคนลง 1"
+  },
+  "auraTeller": {
+    "name": "Aura Teller",
+    "team": "village",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "aura",
+    "actionName": "อ่านออร่า",
+    "description": "ตรวจสอบฝ่าย (ดี/ร้าย) ของผู้เล่น"
+  },
+  "detective": {
+    "name": "Detective",
+    "team": "village",
+    "privateChat": false,
+    "maxUses": "inf",
+    "phase": "night",
+    "nightAction": "track",
+    "actionName": "ติดตาม",
+    "description": "ติดตามว่าผู้เล่นไปหาคนไหนในคืนนั้น"
+  }
+}
